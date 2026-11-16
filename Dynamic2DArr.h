@@ -1,4 +1,8 @@
 /*
+ * Ver 2 - 2026-09-25
+ * Added empty constructor and init() method 
+ * Now it is possible to define object globaly but initialize locally
+ * 
  * 2026-04-27
  * Class for doble pointer dynamically allocated 2D arrays
  * Based on template functions, can be arbitary data type
@@ -10,7 +14,8 @@
 
 #include <Arduino.h>
 
-#define DEBUG_MODE
+//#define DEBUG_MODE
+//#define REPORT_MODE
 
 template <typename T> 
 class Dynamic2DArr
@@ -22,10 +27,12 @@ class Dynamic2DArr
     T** Arr;
 
   public:
- 
+
+    Dynamic2DArr();
     Dynamic2DArr(int rows_cnt, int cols_cnt);
     ~Dynamic2DArr();
 
+    void init(int rows_cnt, int cols_cnt);
     int getRowsCnt();
     int getColsCnt();    
     void setVal(int row_idx, int col_idx, T val);
@@ -35,6 +42,15 @@ class Dynamic2DArr
     void dispArr();
 };
 
+
+template <typename T> 
+Dynamic2DArr<T>::Dynamic2DArr(){
+
+    rows_cnt = 0;
+    cols_cnt = 0;
+
+    Arr - NULL;
+}
 
 template <typename T> 
 Dynamic2DArr<T>::Dynamic2DArr(int rows_cnt, int cols_cnt)
@@ -105,6 +121,30 @@ Dynamic2DArr<T>::~Dynamic2DArr()
   #endif
 }
 
+template <typename T> 
+void Dynamic2DArr<T>::init(int rows_cnt, int cols_cnt){
+
+  #ifdef DEBUG_MODE
+    Serial.println(F("Constructor Dynamic2DAr::init() start"));
+  #endif
+  
+  this->rows_cnt = rows_cnt;
+  this->cols_cnt = cols_cnt;
+
+  this->Arr = new T*[rows_cnt];  
+  for(int row = 0; row <  this->rows_cnt; row++)
+  {
+    this->Arr[row] = new T[this->cols_cnt];
+  }
+
+  for(int row = 0; row <  this->rows_cnt; row++)
+  {
+    for(int col = 0; col <  this->cols_cnt; col++)
+    {
+      this->Arr[row][col] = 0.0;  
+    }
+  }
+}
 
 template <typename T> 
 int Dynamic2DArr<T>::getRowsCnt()
@@ -156,8 +196,8 @@ template <typename T>
 void Dynamic2DArr<T>::dispArr()
 {
 
-  #ifdef DEBUG_MODE
-    Serial.println(F("Dynamic2DAr::dispArr() start"));
+  //#ifdef DEBUG_MODE
+    //Serial.println(F("Dynamic2DAr::dispArr() start"));
 
     for(int row = 0; row < this->rows_cnt; row++)
     {
@@ -169,8 +209,8 @@ void Dynamic2DArr<T>::dispArr()
       Serial.println();
     }
 
-    Serial.println(F("Dynamic2DAr::dispArr() end"));
-  #endif
+    //Serial.println(F("Dynamic2DAr::dispArr() end"));
+  //#endif
 }
 
 #endif
