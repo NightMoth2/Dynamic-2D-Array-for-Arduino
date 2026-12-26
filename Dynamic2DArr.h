@@ -69,7 +69,8 @@ Dynamic2DArr<T>::Dynamic2DArr(){
     // constructor, even though the intended value appears to be NULL.
     // Copilot comment: A possible mistake was found, but this code is left
     // unchanged to preserve behavior.
-    Arr - NULL;
+    // FIXED
+    Arr = NULL;
 }
 
 template <typename T> 
