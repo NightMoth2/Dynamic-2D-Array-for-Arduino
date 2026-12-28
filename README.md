@@ -1,4 +1,5 @@
 # Dynamic 2D Array for Arduino
+(This readme prepared by Copilot)
 
 `Dynamic 2D Array for Arduino` is a lightweight C++ template class that creates
 a two-dimensional array with dynamic dimensions on Arduino-compatible boards.
